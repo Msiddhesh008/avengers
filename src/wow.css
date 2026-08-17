@@ -1,0 +1,451 @@
+.film-grain,
+.energy-field,
+.avengers-hud,
+.repulsor-cursor {
+  position: fixed;
+  pointer-events: none;
+}
+
+.film-grain {
+  inset: 0;
+  z-index: 50;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.energy-field {
+  inset: 0;
+  z-index: 4;
+}
+
+.avengers-hud {
+  inset: 18px;
+  z-index: 30;
+}
+
+.avengers-hud__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.18) 3px 4px
+  );
+  opacity: 0.22;
+}
+
+.avengers-hud__bracket {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border: 5px solid var(--ink);
+}
+
+.avengers-hud__bracket--tl {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.avengers-hud__bracket--tr {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.avengers-hud__bracket--bl {
+  bottom: 0;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+.avengers-hud__bracket--br {
+  bottom: 0;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+.avengers-hud__ticker {
+  position: absolute;
+  top: 8px;
+  left: 56px;
+  right: 56px;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  background: var(--caption);
+  border: 3px solid var(--ink);
+  padding: 4px 10px;
+  white-space: nowrap;
+  animation: hud-ticker 18s linear infinite;
+}
+
+.repulsor-cursor {
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 0;
+  height: 0;
+}
+
+.repulsor-cursor__ring,
+.repulsor-cursor__core {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.repulsor-cursor__ring {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(236, 29, 36, 0.9);
+  box-shadow: 0 0 12px rgba(236, 29, 36, 0.45);
+}
+
+.repulsor-cursor__core {
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  box-shadow: 0 0 10px #fff, 0 0 18px var(--marvel-red);
+}
+
+body.has-repulsor-cursor,
+body.has-repulsor-cursor a,
+body.has-repulsor-cursor button {
+  cursor: none;
+}
+
+.intro__flash {
+  position: absolute;
+  inset: 0;
+  background: #ec1d24;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.intro__mark,
+.intro__burst {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.intro__mark {
+  width: min(72vw, 520px);
+  height: min(72vw, 520px);
+  color: var(--marvel-red);
+  opacity: 0.28;
+  filter: drop-shadow(0 0 28px rgba(236, 29, 36, 0.55));
+  animation: mark-pulse 4.5s ease-in-out infinite;
+}
+
+.intro__burst {
+  width: min(90vw, 680px);
+  height: min(90vw, 680px);
+  color: var(--marvel-red);
+  opacity: 0.16;
+}
+
+.intro__letter {
+  display: inline-block;
+  transform-origin: center bottom;
+}
+
+.section-heading {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-heading__ghost {
+  position: absolute;
+  top: 8%;
+  left: 6%;
+  font-family: var(--font-display);
+  font-size: clamp(80px, 18vw, 220px);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 29, 36, 0.18);
+  pointer-events: none;
+}
+
+.section-heading__stamp {
+  position: absolute;
+  right: 8vw;
+  top: 22%;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6vw, 72px);
+  letter-spacing: 0.12em;
+  color: var(--marvel-red);
+  border: 4px solid var(--marvel-red);
+  padding: 6px 18px;
+  transform: rotate(-8deg);
+  opacity: 0.9;
+  box-shadow: 0 0 24px rgba(236, 29, 36, 0.35);
+}
+
+.scene-hud {
+  position: absolute;
+  inset: 18px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene-hud__panel {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.scene-hud__panel--tl {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.scene-hud__panel--tr {
+  top: 0;
+  right: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.scene-hud__panel--bl {
+  bottom: 28px;
+  left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+.scene-hud__panel--br {
+  bottom: 28px;
+  right: 0;
+  border-left: 0;
+  border-top: 0;
+}
+
+.scene-hud__action {
+  position: absolute;
+  top: 10%;
+  right: 6%;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7vw, 84px);
+  color: var(--caption);
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  transform: rotate(-12deg);
+  text-shadow: 5px 5px 0 var(--marvel-red);
+}
+
+.scene-hud__watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 36px;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.06em;
+}
+
+.scene-hud__hex {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--caption);
+  border: 3px solid var(--ink);
+  padding: 4px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: hud-ticker 14s linear infinite;
+}
+
+.scene-hud__wanted {
+  position: absolute;
+  top: 14%;
+  left: 8%;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: 0.14em;
+  color: var(--marvel-red);
+  border: 4px solid var(--marvel-red);
+  padding: 4px 14px;
+  transform: rotate(-12deg);
+  background: rgba(10, 6, 7, 0.35);
+}
+
+.character-scene__embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(236, 29, 36, 0.22), transparent 28%),
+    radial-gradient(circle at 70% 30%, rgba(255, 59, 67, 0.12), transparent 24%);
+  mix-blend-mode: screen;
+  animation: ember-shift 7s ease-in-out infinite alternate;
+}
+
+.character-scene--villain .character-scene__embers {
+  background:
+    radial-gradient(circle at 40% 60%, rgba(160, 21, 26, 0.35), transparent 36%),
+    repeating-linear-gradient(-18deg, transparent 0 18px, rgba(236, 29, 36, 0.05) 18px 19px);
+}
+
+.progress-rail__dot {
+  border-color: var(--stone, var(--marvel-red));
+}
+
+.progress-rail__dot.is-active {
+  background: var(--stone, var(--marvel-red));
+  box-shadow: 0 0 16px var(--stone, var(--marvel-red));
+}
+
+.team-grid__list {
+  perspective: 1200px;
+}
+
+.team-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.team-card:hover {
+  transform: rotateY(-7deg) rotateX(5deg) translateY(-8px);
+  border-color: rgba(236, 29, 36, 0.7);
+  box-shadow:
+    0 24px 40px rgba(236, 29, 36, 0.22),
+    inset 0 0 0 1px rgba(236, 29, 36, 0.35);
+}
+
+@keyframes hud-ticker {
+  from {
+    transform: translateX(12%);
+  }
+  to {
+    transform: translateX(-12%);
+  }
+}
+
+@keyframes mark-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 18px rgba(236, 29, 36, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(236, 29, 36, 0.8));
+  }
+}
+
+@keyframes ember-shift {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 768px) {
+  .avengers-hud,
+  .repulsor-cursor,
+  .section-heading__stamp {
+    display: none;
+  }
+
+  .scene-hud__action,
+  .scene-hud__watermark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avengers-hud__ticker,
+  .scene-hud__hex,
+  .intro__mark,
+  .character-scene__embers {
+    animation: none;
+  }
+
+  .team-card:hover {
+    transform: none;
+  }
+}
+
+.intro__bubble,
+.speech-bubble {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  padding: 14px 18px;
+  max-width: 36rem;
+  font-weight: 700;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.intro__bubble {
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4vw, 36px);
+  letter-spacing: 0.04em;
+}
+
+.intro__bubble::after,
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  bottom: -16px;
+  border-width: 16px 12px 0 12px;
+  border-style: solid;
+  border-color: var(--ink) transparent transparent transparent;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: 32px;
+  bottom: -10px;
+  border-width: 12px 9px 0 9px;
+  border-style: solid;
+  border-color: #fff transparent transparent transparent;
+  z-index: 1;
+}
+
+.section-heading__stamp {
+  background: var(--caption);
+  color: var(--ink);
+  border: 5px solid var(--ink);
+}
+
+.section-heading__ghost {
+  -webkit-text-stroke: 2px rgba(17, 17, 17, 0.12);
+}
+
+.intro__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#111 1.2px, transparent 1.4px);
+  background-size: 10px 10px;
+  opacity: 0.18;
+  pointer-events: none;
+}
